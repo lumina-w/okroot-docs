@@ -3,6 +3,8 @@ project: okroot
 display_name: OKroot
 org: lumina-w
 timezone: America/Bogota
+# Auditoría completa semanal (1 = lunes ... 7 = domingo)
+full_audit_weekday: 7
 
 sources:
   - repo: okroot-back

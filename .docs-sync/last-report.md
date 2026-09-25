@@ -1,51 +1,37 @@
-# Reporte docs-sync: 2026-09-23 (modo full)
+# Reporte de sync: 2026-09-25 (incremental)
 
-## Docs
+## Docs actualizados
 
-| Doc | Resultado |
+| Doc | Cambio |
 |---|---|
-| context | Creado: `context-2026-09-23.md` |
-| status | Creado: `status-2026-09-23.md` |
-| roadmap | Creado: `roadmap-2026-09-23.md` |
-| data-model | Creado: `data-model-2026-09-23.md` |
-| product | Creado: `product-2026-09-23.md` |
-| design | Creado: `design-2026-09-23.md` |
+| `context` | Fila de Supabase actualizada (tabla compartida `public.leads`, no `okroot-waitlist`); nueva nota sobre runners efímeros self-hosted `[self-hosted, build, lumina-w]` y workflows compartidos en `lumina-w/agents@v4`; disparadores ampliados del agente dev (`@claude`, reintento en CI roja, label `dev-ft-small`) |
+| `status` | Tabla de repos con HEAD/commits/último commit al día (`daa56e5`, `8611039`, `765d773`); "Trabajo reciente" ampliado con la migración de CI a runners self-hosted y la migración del waitlist a `public.leads` |
+| `roadmap` | Dos filas nuevas en "Hecho recientemente": migración del waitlist a `public.leads` (`f304686`) y migración de CI a runners efímeros (`ee73ae0`...`765d773`) |
+| `product` | Sección "Landing" actualizada: el waitlist ya no pide condición de salud, pide consentimiento obligatorio, y guarda vía `/api/lead` en la tabla compartida `public.leads` (solo en producción) |
 
-Primer sync: no había ningún doc previo, así que no hay desincronizaciones contra docs anteriores.
+Ningún cambio en `data-model` ni `design`: no están en el alcance de este sync y los commits revisados no los tocan.
 
-## Desincronizaciones
+## Desincronizaciones corregidas
 
 | Doc | Qué decía | Qué dice el repo | Acción |
 |---|---|---|---|
-| (todos) | No existían | Estado base back `9b9f4ee`, front `5349806`, page `5c961c8` | Creados desde cero |
+| `context` (Integraciones externas) | Supabase: "Tabla `okroot-waitlist`" | `okroot-page` reemplazó el insert directo desde el navegador por la función Vercel `api/lead.ts`, que escribe `public.leads` (tabla compartida con TerraCore y Lúmina W, solo en producción) | Fila reescrita |
+| `product` (Landing) | "Waitlist en Supabase con `EARLY_ACCESS_SPOTS = 17`" sin más detalle | El formulario ya no pide condición de salud, agrega consentimiento obligatorio y honeypot, y solo guarda si `VERCEL_ENV=production` | Párrafo agregado, `EARLY_ACCESS_SPOTS = 17` se mantiene (no cambió) |
+| `status`/`roadmap` | SHAs y conteos de commits al 2026-09-23 | Los tres repos avanzaron (back 128→131, front 111→113, page 51→56 commits) | Tabla y footers actualizados |
 
-## Inconsistencias en los repos (solo reporte)
+## Inconsistencias en los repos (solo reportar)
 
-1. Macros del escáner: el back guarda `kcal`, el front lee `calories` y descarta los macros (`scannerMapper.ts:15-16`).
-2. Planes: back 30 escaneos/mes y USD 4.99; `/upgrade` del front dice 5/mes; fallback de `PricingCards` dice 10/día; landing COP 59.900/mes con prueba de 7 días.
-3. URLs de email y pagos del back (`root.wavival.dev/reset`, `/confirm-email`, `/billing/*`) no coinciden con las rutas del front (`/reset-password`, `/payments/*`, sin `/confirm-email`) ni con `app.okroot.co`, incluso en `.env.prod.example`.
-4. Back `CLAUDE.md` dice que el destino es Railway; hay stack Docker/VPS nuevo. `expire_subscriptions` no tiene cron en el VPS.
-5. Front `AGENTS.md`/`README.md` citan `root-api.wavival.dev` y `wavival.dev/root`; build y CSP usan `api.okroot.co`. `docs/AUDIT-2026-05-24.md` del front sigue diciendo Netlify.
-6. Conteos de tests desactualizados: front README 163/27 archivos, ahora 51 archivos; back 494 vs 495 funciones (conteo estático).
-7. Front: dos rutas `*` (NotFound y redirect a `/login`); comentario `GET /users/subscription/` en `App.tsx` (la ruta real es `/payments/subscription/`).
-8. Docstring de `Subscription.scans_used` ("nunca se decrementa") contradice `refund_scan_quota`.
-9. Copy de la app mezcla voseo y tuteo; el skill `root-design` exige voseo.
-10. `okroot-page/README.md` dice que hay mockups marcados con `TODO`; no hay ningún `TODO` en el repo.
-11. Paletas de app (#7b4fd8/#2a1650) y landing (#9433ea/#581c87) distintas; la landing usa gradientes, que el skill de la app prohíbe (puede ser intencional).
-
-## Docs protegidos
-
-`business-model` no existe en el repo de docs. No se creó. No puedo comparar los precios de la landing y el back contra él.
+- Ninguna nueva detectada en los archivos de este incremento. Las once inconsistencias ya listadas en `status` (macros `kcal`/`calories`, precios Free/Pro, URLs `root.wavival.dev`, etc.) no fueron tocadas por estos commits y siguen abiertas.
+- Nota menor: los tres `CLAUDE.md` documentan la tabla "Moved to `[self-hosted, build, lumina-w]` / Still on `ubuntu-latest`" con formato ligeramente distinto entre back, front y page (columnas y filas no son consistentes entre sí), pero el contenido no se contradice.
 
 ## Dudas para la usuaria
 
-- ¿Cuál es el precio y límite oficial de Free/Pro (30/mes y USD 4.99, o COP 59.900 con prueba de 7 días)?
-- ¿Producción del back ya corre en el VPS o sigue en Railway?
-- ¿La app debe vivir en `app.okroot.co/root/` o en la raíz del subdominio?
-- ¿La copy de la app es voseo (skill) o es-CO con tuteo (`AGENTS.md`)?
+- Ninguna. Los cambios de este incremento (migración del waitlist a `public.leads` y migración de CI a runners self-hosted) están completamente documentados en los repos fuente (`CLAUDE.md`, `README.md`, `api/lead.ts`, `supabase/leads.sql`) y no requieren verificación externa.
+
+*Sincronizado: 2026-09-25 | Commits revisados: okroot-back daa56e5, okroot-front 8611039, okroot-page 765d773*
 
 ## Generado por script
 
-- Modo: full
-- Docs revisados por Claude: context, status, roadmap, data-model, product, design
-- Docs generados por script: changelog-2026-09-23.md, checkpoint-2026-09-23.md
+- Modo: incremental
+- Docs asignados a Claude: context, status, roadmap, product
+- Docs generados por script: changelog-2026-09-25.md

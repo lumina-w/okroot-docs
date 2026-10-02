@@ -1,13 +1,13 @@
 # Commercial: OKroot
 
-Última actualización: 2026-09-29
+Última actualización: 2026-10-02
 
-Fuente: documentación existente en este repo (`product`, `context`, `roadmap`, `status`, `data-model`) más las decisiones de la fundadora del 2026-09-29, marcadas como [DECISIÓN]. Lo no documentado va como [PENDIENTE]. Lo que puede leerse como consejo médico, diagnóstico, tratamiento o garantía de seguridad va como [REQUIERE_REVISIÓN]. Reglas de voz en `brand-2026-09-29.md`.
+Fuente: documentación existente en este repo (`product`, `context`, `roadmap`, `status`, `data-model`) más las decisiones de la fundadora del 2026-09-29 y del 2026-10-02 (ver `decisions-2026-10-02.md`), marcadas como [DECISIÓN]. Lo no documentado va como [PENDIENTE]. Lo que puede leerse como consejo médico, diagnóstico, tratamiento o garantía de seguridad va como [REQUIERE_REVISIÓN]. Reglas de voz en `brand-2026-09-29.md`.
 
 ## Objetivo comercial
 
 - [DECISIÓN] Estado público: early access. El producto es funcional, pero se comunica como acceso anticipado.
-- Modelo en código: freemium (Free y Pro). Comunicación pública del modelo: bloqueada, ver "Bloqueos".
+- Modelo en código: freemium (Free y Pro). [DECISIÓN] 2026-10-02: Free con 30 escaneos al mes, Pro a COP 59.900 al mes o COP 449.000 al año, sin prueba gratis (ver `decisions-2026-10-02.md`, D2). Comunicación pública del modelo: ver "Bloqueos".
 - Objetivo, metas de usuarios, ingresos o conversión, y fechas: [PENDIENTE]. El roadmap no tiene fechas verificables.
 - Modelo de negocio oficial (`business-model`): protegido y ausente de este repo. [PENDIENTE]
 - Cupos de early access: `EARLY_ACCESS_SPOTS = 17` en la landing. Si se comunica el número públicamente: [PENDIENTE].
@@ -23,13 +23,14 @@ Funcionalidades disponibles (`product`), descritas por lo que hacen:
 - Mercado semanal.
 - Insights semanales.
 - Sincronización offline.
+- [DECISIÓN] 2026-10-02: OKroot debe funcionar offline, escáner incluido (`decisions-2026-10-02.md`, D1). Hoy el escáner necesita servidor y un escaneo sin red se procesa al volver la señal.
 - Landing con 16 recetas sin gluten y waitlist.
 
 No disponibles, no comunicar como existentes: "qué hay en mi nevera" (fase 2), exclusión de recetas por ingredientes trigger del usuario.
 
 Funcionalidades experimentales o con contradicciones abiertas: no se convierten en claims.
 - Macros del escáner: el back guarda `kcal`, el front espera `calories` y no se muestran (`status` #1). No comunicar.
-- Cuota de escaneos: contradictoria entre fuentes (ver "Bloqueos").
+- Cuota de escaneos: valor decidido (30 al mes, D2); el código de la app todavía no lo aplica en todas partes (ver "Bloqueos").
 - Pagos, Pro, checkout y URLs de retorno de email y pagos: URLs del back inconsistentes con el front (`status` #3) y `expire_subscriptions` sin scheduler (`status` #5). No comunicar.
 - Confirmación de email: el front no tiene la ruta `/confirm-email` (`status` #3). No comunicar.
 - Escáner v2 (marca, macros, motivos de ilegibilidad) y fase 3: "integración del deploy del front pendiente" (`roadmap`). Solo comunicar lo verificable en la app en vivo: [PENDIENTE].
@@ -39,7 +40,7 @@ Funcionalidades experimentales o con contradicciones abiertas: no se convierten 
 
 - Personas con celiaquía, diabetes y/o intolerancia a la lactosa en LATAM, usuarias de celular (PWA).
 - Perfil detallado y país prioritario: [PENDIENTE].
-- Pasarela de pago para COP: [PENDIENTE].
+- Pasarela de pago para COP: necesaria por la decisión D2 (`decisions-2026-10-02.md`). Cuál: [PENDIENTE].
 
 ## Problemas que resuelve
 
@@ -55,7 +56,7 @@ Texto oficial de la `PainSection`, jerarquía de dolores y evidencia: [PENDIENTE
 
 Documentados como características, no como ventajas comparadas:
 - Resultado del escáner según el perfil de la persona.
-- Offline-first con sync idempotente.
+- Offline-first con sync idempotente. [DECISIÓN] 2026-10-02: el escáner también debe funcionar offline (D1). Hasta implementarlo, no comunicar el escáner como offline.
 - Recetas con reglas nutricionales internas validadas en el modelo. [REQUIERE_REVISIÓN] antes de comunicar.
 - Construcción en público como diferenciador de relación con la comunidad. [PENDIENTE] confirmar.
 
@@ -107,7 +108,7 @@ Solo afirmaciones verificables en el producto en vivo o en el código. Antes de 
 
 - Existe una app web (PWA) para personas con celiaquía, diabetes y/o intolerancia a la lactosa.
 - Permite fotografiar una etiqueta y ver el análisis que devuelve la herramienta, con historial.
-- Funciona sin conexión para registrar comidas y otras acciones, que se sincronizan después.
+- Funciona sin conexión para registrar comidas, la lista de compras y escaneos diferidos, que se sincronizan después. El escáner todavía no entrega resultado sin red (D1).
 - Tiene diario de comidas, recetas, favoritos, lista de compras y mercado semanal.
 - La landing publica 16 recetas sin gluten. [REQUIERE_REVISIÓN] por el término "sin gluten" (ver abajo).
 - Se puede unir a la lista de acceso anticipado, con consentimiento explícito.
@@ -118,16 +119,18 @@ Métricas de precisión del modelo del escáner: [PENDIENTE].
 
 ## Bloqueos vigentes
 
-[DECISIÓN] Bloqueado el contenido público sobre precios, límites Free/Pro y prueba de 7 días hasta resolver las contradicciones.
+[DECISIÓN] 2026-09-29: bloqueado el contenido público sobre precios, límites Free/Pro y prueba de 7 días hasta resolver las contradicciones.
 
-| Tema | Contradicción |
-|---|---|
-| Límite Free | Back: 30 por mes. `/upgrade`: 5 por mes. Fallback de `PricingCards`: 10 por día. `UpgradePrompt`: 30 mensuales. Landing: sin número |
-| Precio Pro | Back: USD 4.99 o ARS 4999. Landing: COP 59.900 al mes o COP 449.000 al año |
-| Prueba de 7 días | Solo en la landing, no existe en el back |
-| Ahorro anual 38 % | Solo en la landing, depende del precio |
+[DECISIÓN] 2026-10-02: las contradicciones se resuelven con los valores de la landing, sin prueba, y Free con 30 escaneos al mes (`decisions-2026-10-02.md`, D2). Falta implementarlo en el back y en la app. Levantar el bloqueo de publicación antes de eso: [PENDIENTE].
 
-Regla mientras dure el bloqueo: no publicar montos, cuotas, "plan gratuito de X escaneos", "prueba gratis", "38 %" ni comparaciones de precio. Se puede decir "early access" sin detallar el modelo.
+| Tema | Valor decidido (2026-10-02) | Pendiente de implementar |
+|---|---|---|
+| Límite Free | 30 escaneos por mes | Textos de la app alineados en `fix/align-scan-limit-copy` (el fallback de `PricingCards` decía 10 por día), pendiente de PR |
+| Precio Pro | COP 59.900 al mes o COP 449.000 al año | Back y app cobran en USD o ARS, sin plan anual |
+| Prueba de 7 días | No hay | Retirada de la landing |
+| Ahorro anual 38 % | Se mantiene, depende del precio anual | Plan anual inexistente en back y app |
+
+Regla mientras dure el bloqueo (hasta que el producto cobre lo decidido): no publicar montos, cuotas, "plan gratuito de X escaneos", "prueba gratis", "38 %" ni comparaciones de precio. Se puede decir "early access" sin detallar el modelo.
 
 ## Claims [REQUIERE_REVISIÓN]
 

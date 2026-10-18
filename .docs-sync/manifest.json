@@ -2,16 +2,16 @@
   "okroot-back": {
     "branch": "dev",
     "sha": "d7cc29f16bf2e775cde5c5e17e73c4e0d30e855b",
-    "previous_sha": "daa56e5405e2354a81a4118a096434cd142e69d4"
+    "previous_sha": "d7cc29f16bf2e775cde5c5e17e73c4e0d30e855b"
   },
   "okroot-front": {
     "branch": "dev",
     "sha": "392f1db9891472f2a4b22ace1a229d9bd6b64d23",
-    "previous_sha": "861103906e7a0232b78ddd41e2efe52cef397fcd"
+    "previous_sha": "392f1db9891472f2a4b22ace1a229d9bd6b64d23"
   },
   "okroot-page": {
     "branch": "dev",
     "sha": "f19c37754f7bafc337fe924bc0e02ba63868ee6d",
-    "previous_sha": "765d77307941177f7a6fa03f4f6ddf1da153fb30"
+    "previous_sha": "f19c37754f7bafc337fe924bc0e02ba63868ee6d"
   }
 }

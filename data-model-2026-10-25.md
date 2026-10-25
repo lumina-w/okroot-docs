@@ -1,8 +1,8 @@
 # Data model: OKroot
 
-Última actualización: 2026-09-23
+Última actualización: 2026-10-25
 
-Fuente: `okroot-back/apps/*/models.py`, `okroot-front/src/shared/db/db.ts`, `okroot-page/supabase/waitlist.sql`.
+Fuente: `okroot-back/apps/*/models.py`, `okroot-front/src/shared/db/db.ts`, `okroot-page/supabase/leads.sql`. Sin cambios de modelos, migraciones ni esquema Dexie desde el 2026-09-23.
 
 ## Backend (PostgreSQL, Django)
 
@@ -97,8 +97,20 @@ Base `root`, versión 5 (`src/shared/db/db.ts`):
 
 ## Landing (Supabase)
 
-Tabla `public."okroot-waitlist"`: id (uuid), email (único), name, conditions (text[]), other_condition, created_at. RLS activo; el rol `anon` solo puede INSERT.
+Tabla compartida `public.leads` (`supabase/leads.sql`, proyecto de producción, misma tabla para TerraCore, OKroot y Lúmina W):
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| id | uuid | PK, `gen_random_uuid()` |
+| created_at | timestamptz | `now()` |
+| product | text | `terracore`, `okroot` o `luminaw`; lo fija el servidor |
+| email | text | recortado y en minúsculas; único por `(product, email)` |
+| name | text | requerido |
+| consent_at | timestamptz | hora del servidor al aceptar el consentimiento |
+| phone, company, message, source, locale, user_agent, region, operation_size, need, stage | text, null | opcionales; cada API exige los de su formulario |
+
+RLS activo sin políticas y `revoke all` para `anon` y `authenticated`: solo escribe `api/lead.ts` con la llave `service_role`. No guarda IP ni datos de salud. No hay base de staging.
 
 Colección de contenido `recetas` (Astro, `src/content.config.ts`): 16 archivos `.md`, validados con Zod (categoría, tiempos, porciones, dificultad, restricciones, ingredientes, beneficios con fuente, `destacada`, `ancho`).
 
-*Sincronizado: 2026-09-23 | Commits revisados: okroot-back 9b9f4ee, okroot-front 5349806, okroot-page 5c961c8*
+*Sincronizado: 2026-10-25 | Commits revisados: okroot-back d7cc29f, okroot-front 392f1db, okroot-page f19c377*

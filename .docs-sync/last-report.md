@@ -1,47 +1,28 @@
-# Reporte de sync: 2026-11-08 (full)
+# Reporte de sync 2026-11-10 (incremental)
 
 ## Docs
-
-Sin commits nuevos: los HEAD siguen en back `d7cc29f` (138 commits), front `392f1db` (120) y page `f19c377` (59), los mismos de las auditorías del 2026-10-25 y 2026-11-01. Los clones solo traen `origin/dev`. Revisé los seis docs contra los repos y todo sigue cuadrando. Ningún doc se renombró.
-
-| Doc | Estado |
+| Doc | Resultado |
 |---|---|
-| `context` | Sin cambios |
-| `status` | Sin cambios (HEADs y conteos iguales; 505 tests back en 34 archivos y 15 modelos, otra vez comprobados; hallazgos #1, #2, #9, #10, #11, #12, #17 y #18 siguen abiertos en el código) |
-| `roadmap` | Sin cambios |
-| `data-model` | Sin cambios (15 modelos) |
-| `product` | Sin cambios |
-| `design` | Sin cambios |
+| context | Actualizado, renombrado a `context-2026-11-10.md` |
+| status | Actualizado, renombrado a `status-2026-11-10.md` |
 
 ## Desincronizaciones
-
-Ninguna.
+| Doc | Qué decía | Qué dice el repo | Acción |
+|---|---|---|---|
+| context | Flujo git compartido sin versión | `shared-git-flow.md` v0.6.2, once repos (antes v0.4.0, ocho) | Agregado |
+| context | `public.leads` sin cambios | README de page: migración `wavival_quote_leads` aplicada el 2026-11-08 | Nota agregada |
+| status | HEAD back d7cc29f, front 392f1db, page f19c377 | e204f97, f919380, e3524ad (139, 121, 61 commits) | Tabla actualizada |
+| status | Sin hallazgo sobre `leads.sql` | Pendiente en README de page | Hallazgo #19 |
 
 ## Inconsistencias en los repos (solo reportar)
-
-Siguen las mismas del 2026-11-01:
-
-- Macros: el back guarda `kcal` y el front lee `calories` (`scannerMapper.ts:15-19`) (#1).
-- Precio Pro: back y app USD 4.99, landing COP 59.900 / 449.000 anual (#2).
-- El docstring de `Subscription` (`apps/payments/models.py`) dice que `scans_used` nunca se decrementa, pero `refund_scan_quota` lo decrementa (#9).
-- Queda voseo en el back: "Sos OKroot" (`apps/scanner/services.py:146`) y "renovala" (`apps/payments/services.py:503`) (#10).
-- `okroot-back/CLAUDE.md:1` se sigue titulando "Root Backend".
-- `appleboy/ssh-action@master` sin versión fija (`cd-production.yml:132`, `deploy-on-dispatch.yml:85`).
-- `DESIGN-SYSTEM.md` dice "solo 3 sombras", pero `globals.css` mantiene `--shadow-elevated` y `--shadow-floating`.
-- Conteos de tests desactualizados en los docs de los repos (back 494/503 contra 505 estáticos; front 205/304 contra 279).
-- La landing en `dev` publica cuota y montos (`src/lib/consts.ts`), lo que choca con el bloqueo de `docs/commercial-2026-10-02.md`.
-- `business-model` (doc protegido) no existe en este repo, así que no se pudo contrastar.
+- Los workflows `commit-lint.yml` y `pr-title.yml` siguen en `dev-standards-ref: v0.6.0` mientras el texto de flujo git es v0.6.2.
+- El pendiente de `leads.sql` afecta también a terracore-page y luminaw-page, que no están en las fuentes de este sync.
 
 ## Dudas para la usuaria
-
-1. ¿Ya existen `DEPLOY_ENABLED`, los entornos `staging`/`production` y el DNS? Sigue No verificado.
-2. ¿La landing puede mostrar precios y cuota mientras siga vigente el bloqueo de `commercial`?
-3. Los tres repos no tienen commits en `dev` desde el 2026-10-02 (cinco semanas). ¿El desarrollo se mudó a otras ramas o está pausado?
-
-*Sincronizado: 2026-11-08 | Commits revisados: okroot-back d7cc29f, okroot-front 392f1db, okroot-page f19c377*
+- Ninguna.
 
 ## Generado por script
 
-- Modo: full
-- Docs asignados a Claude: context, status, roadmap, data-model, product, design
-- Docs generados por script: ninguno
+- Modo: incremental
+- Docs asignados a Claude: context, status
+- Docs generados por script: changelog-2026-11-10.md

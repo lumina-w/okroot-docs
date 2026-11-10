@@ -1,7 +1,16 @@
 # OKroot - Changelog
 
-> Última actualización: 2026-10-11
+> Última actualización: 2026-11-10
 > Generado por el sync desde `git log` de la rama de cada repo fuente.
+
+## 2026-11-10
+
+| Repo | PR | Cambio |
+|---|---|---|
+| okroot-back | #60 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| okroot-front | #69 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| okroot-page | #46 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| okroot-page | #45 | docs(docs): add pending task to sync leads.sql with live schema |
 
 ## 2026-10-11
 

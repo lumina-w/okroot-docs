@@ -1,7 +1,27 @@
 # OKroot - Changelog
 
-> Última actualización: 2026-11-28
+> Última actualización: 2026-12-02
 > Generado por el sync desde `git log` de la rama de cada repo fuente.
+
+## 2026-12-02
+
+| Repo | PR | Cambio |
+|---|---|---|
+| okroot-back | #89 | fix(deploy): send allowed host in healthcheck |
+| okroot-back | #87 | fix(deploy): initialize front digest before config validation |
+| okroot-back | #81 | ci(deploy): build images off the vps and deploy with read-only tokens |
+| okroot-back | #82 | ci(ci): add product quality gate |
+| okroot-back | #78 | ci(ci): run app workflows on github-hosted runners |
+| okroot-back | #79 | style(core): apply ruff format to three drifted files |
+| okroot-back | #77 | fix(api): format backend files |
+| okroot-back | - | 1 actualizaciones de dependencias |
+| okroot-front | #89 | ci(ci): add product quality gate |
+| okroot-front | #88 | ci(deploy): build the front image on github-hosted runners |
+| okroot-front | #87 | docs(docs): plan live product catalog |
+| okroot-front | #86 | ci(ci): run app workflows on github-hosted runners |
+| okroot-page | #54 | ci(deploy): use hosted promotion runner |
+| okroot-page | #53 | ci(ci): add product quality gate |
+| okroot-page | #52 | docs(docs): plan live product catalog |
 
 ## 2026-11-28
 

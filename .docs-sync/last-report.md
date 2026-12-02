@@ -1,45 +1,41 @@
-# Reporte docs-sync OKroot: 2026-11-29 (full)
-
-Sin commits nuevos desde el sync del 2026-11-28. Auditoría completa de los seis docs contra `dev` de los tres repos.
+# Reporte de sync incremental: 2026-12-02
 
 ## Docs
 
 | Doc | Resultado |
 |---|---|
-| status | Actualizado (`status-2026-11-29.md`) |
-| design | Actualizado (`design-2026-11-29.md`) |
-| roadmap | Actualizado (`roadmap-2026-11-29.md`) |
-| context | Sin cambios (verificado: stack, compose, cron, workflows, runners, `dev-standards-ref` v0.6.0, git flow v0.6.2) |
-| data-model | Sin cambios (16 modelos, migraciones, constantes de pagos, Dexie v5) |
-| product | Sin cambios (rutas de API, planes, landing) |
+| context | Actualizado (`context-2026-12-02.md`) |
+| status | Actualizado (`status-2026-12-02.md`) |
+| roadmap | Actualizado (`roadmap-2026-12-02.md`) |
+| product | Actualizado (`product-2026-12-02.md`): sección "Planeado: catálogo de producto en vivo" |
+
+Commits revisados: okroot-back 3429fbd, okroot-front 5982332, okroot-page 3241486. No se tocaron `business-model`, `changelog` ni `checkpoint`.
 
 ## Desincronizaciones
 
 | Doc | Qué decía | Qué dice el repo | Acción |
 |---|---|---|---|
-| status | Tests: `CLAUDE.md` back y docs del front "No verificado" | `CLAUDE.md` back 553; front `README.md` 205/33, `CHECKPOINT.md` 304/54 (contados: 313/64) | Corregido |
-| status | #2: back y app "USD 4.99 (o ARS 4999)" | Solo USD 4.99 por Stripe; no hay precio ARS | Corregido |
-| status | #15 y #19 con líneas `README.md:75-76` y `:77-100` | Líneas 81-82 y 83-106 | Corregido |
-| design | Radios de `DESIGN-SYSTEM.md`: "No verificado" | §4 sigue con 12/20/24/28; `globals.css` usa 16 | Corregido, nuevo hallazgo #21 |
-| roadmap | `ErrorBoundary.tsx:23` | TODO en la línea 24 | Corregido; se suma el pendiente de actualizar `DESIGN-SYSTEM.md` §3 y §4 |
+| context | CI en runners efímeros `[self-hosted, build, lumina-w]`; deploy de back y front en `okroot-vps` | Back y front en `ubuntu-latest`; solo los jobs `deploy` del back usan `[okroot-vps]` (sin `docker-publish` ahí) | Corregido |
+| context | Sin gate de calidad | `product-ci.yml` en los tres repos | Agregado |
+| context | health check y validación sin detalle | `Host` en el health check; `validate-production.sh` corre tras fijar el digest | Agregado |
+| status | HEADs y conteos de commits anteriores | 171 / 143 / 68 commits | Actualizado |
+| roadmap | Deploy en runner con permisos de publicación | VPS solo despliega con tokens de solo lectura | Corregido |
 
 ## Inconsistencias en los repos (solo reportar)
 
-- `okroot-front/docs/DESIGN-SYSTEM.md`: §3 (línea 92) dice que se conservan los alias legados, y §11 paso 7 dice que ya se quitaron; §4 tiene radios que no coinciden con `globals.css` (status #21).
-- `okroot-back/README.md:292`: dice "both payment providers are mocked", pero solo queda Stripe (status #22).
-- Los conteos de tests en `README.md`/`CLAUDE.md` del back y en `README.md`/`CHECKPOINT.md` del front están desactualizados (status #16).
-- Siguen abiertos: macros `kcal` vs `calories` (#1), precio Pro (#2), docstring de `scans_used` (#9), voseo en el back (#10), `okroot-back/CLAUDE.md` titulado "Root Backend" (#17), `leads.sql` desfasado (#19), `GET /api/recipes/public/` inexistente (#20).
-- `business-model` (protegido) no existe en este repo, así que no pude compararlo.
+- `okroot-page`: mezcla de runners (automerge, claude, claude-code-review y delete-merged-branches siguen en `[self-hosted, build, lumina-w]`; el resto en `ubuntu-latest`). Registrado como hallazgo #23 en status.
+- `okroot-back/CLAUDE.md` dice que `*-page` y `*-docs` se quedan en el runner efímero, pero page ya movió varios workflows a `ubuntu-latest`.
+- Hallazgos previos (#1, #2, #10, #13, #16, #17, #19 a #22) siguen abiertos; este sync no los tocó.
+- `business-model`: no existe en la raíz; no hay nada que contrastar.
 
 ## Dudas para la usuaria
 
-- ¿El precio Pro oficial es USD 4.99 mensual (back y app) o COP 59.900 / 449.000 (landing)?
-- ¿Ya están configurados el runner `okroot-vps` y las variables `DEPLOY_ENABLED_*`? Desde el código no se puede verificar.
-
-*Sincronizado: 2026-11-29 | Commits revisados: okroot-back a4d0070, okroot-front 28918c7, okroot-page 6e567d2*
+- El motivo del bump de Pillow (parche de seguridad) sale solo del título del commit; no se revisó el advisory.
+- ¿Page debe pasar también los 4 workflows restantes a `ubuntu-latest`, o la mezcla es intencional?
+- El catálogo de producto en vivo solo aparece en READMEs de front y page; no hay contrato ni endpoint en el back.
 
 ## Generado por script
 
-- Modo: full
-- Docs asignados a Claude: context, status, roadmap, data-model, product, design
-- Docs generados por script: ninguno
+- Modo: incremental
+- Docs asignados a Claude: context, status, roadmap, product
+- Docs generados por script: changelog-2026-12-02.md
